@@ -1,0 +1,366 @@
+/* --- Global Style Resets & Variables --- */
+:root {
+    --bg-main: #0A0A0A;
+    --bg-card: #141414;
+    --bg-card-hover: #1C1C1C;
+    --text-primary: #FFFFFF;
+    --text-secondary: #A0A0A5;
+    --accent-yellow: #FACC15;
+    --accent-muted: #453B07;
+    --border-color: #262626;
+    --font-heading: 'Cabinet Grotesk', 'Arial Black', sans-serif;
+    --font-body: 'Inter', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    padding: 0 2rem;
+}
+
+/* --- Header --- */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding: 2.5rem 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.logo-container .ministry-tag {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    color: var(--accent-yellow);
+    display: block;
+    margin-bottom: 0.25rem;
+}
+
+.logo-container h1 {
+    font-family: var(--font-heading);
+    font-weight: 900;
+    font-size: 2.5rem;
+    letter-spacing: -0.02em;
+}
+
+.highlight {
+    color: var(--accent-yellow);
+}
+
+.header-status {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+/* --- Main Layout --- */
+.dashboard-layout {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 2.5rem;
+    margin: 3rem 0;
+    flex-grow: 1;
+}
+
+/* --- Left Side Tracker Card --- */
+.tracker-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 2.5rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.card-header h2 {
+    font-family: var(--font-heading);
+    font-size: 2rem;
+}
+
+.progress-container {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.progress-bar-bg {
+    width: 120px;
+    height: 6px;
+    background-color: var(--border-color);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.progress-bar-fill {
+    width: 0%;
+    height: 100%;
+    background-color: var(--accent-yellow);
+    transition: width 0.3s ease;
+}
+
+#progress-text {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--accent-yellow);
+    min-width: 60px;
+    text-align: right;
+}
+
+.section-subtitle {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-secondary);
+    margin-bottom: 1.5rem;
+}
+
+.chapter-group {
+    margin-bottom: 2rem;
+}
+
+.chapter-group h3 {
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.badge {
+    font-size: 0.7rem;
+    background-color: var(--border-color);
+    color: var(--text-secondary);
+    padding: 0.2rem 0.6rem;
+    border-radius: 20px;
+    font-weight: 500;
+}
+
+/* Custom Checkboxes */
+.todo-item {
+    display: flex;
+    align-items: center;
+    background-color: #1A1A1A;
+    border: 1px solid var(--border-color);
+    padding: 1.2rem;
+    border-radius: 10px;
+    margin-bottom: 0.75rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.todo-item:hover {
+    border-color: #404040;
+    background-color: var(--bg-card-hover);
+}
+
+.todo-item input[type="checkbox"] {
+    display: none;
+}
+
+.custom-box {
+    width: 22px;
+    height: 22px;
+    border: 2px solid var(--text-secondary);
+    border-radius: 6px;
+    margin-right: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.todo-item input:checked + .custom-box {
+    background-color: var(--accent-yellow);
+    border-color: var(--accent-yellow);
+}
+
+.todo-item input:checked + .custom-box::after {
+    content: "✓";
+    color: var(--bg-main);
+    font-size: 0.85rem;
+    font-weight: 900;
+}
+
+.todo-item input:checked ~ .chapter-name {
+    color: var(--text-secondary);
+    text-decoration: line-through;
+}
+
+.chapter-name {
+    font-size: 1rem;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+/* --- Sunday UI States --- */
+.sunday-content {
+    text-align: center;
+    padding: 3rem 1rem;
+    margin: auto 0;
+}
+
+.sunday-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.sunday-content h3 {
+    font-family: var(--font-heading);
+    font-size: 1.75rem;
+    margin-bottom: 1rem;
+    color: var(--accent-yellow);
+}
+
+.sunday-content p {
+    color: var(--text-secondary);
+    line-height: 1.6;
+    max-width: 450px;
+    margin: 0 auto 2rem auto;
+}
+
+.reflection-quote {
+    font-style: italic;
+    border-left: 3px solid var(--accent-yellow);
+    padding-left: 1rem;
+    color: var(--text-primary);
+    display: inline-block;
+    text-align: left;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* --- Right Side Navigation Panel --- */
+.calendar-panel {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    max-height: 650px;
+}
+
+.panel-header {
+    margin-bottom: 1.5rem;
+}
+
+.panel-header h3 {
+    font-family: var(--font-heading);
+    font-size: 1.3rem;
+}
+
+.panel-header p {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-top: 0.25rem;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.6rem;
+    overflow-y: auto;
+    padding-right: 0.5rem;
+}
+
+/* Calendar Day Grid Item */
+.day-btn {
+    background-color: #1A1A1A;
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    padding: 1rem 0;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    transition: all 0.2s ease;
+}
+
+.day-btn:hover {
+    background-color: var(--bg-card-hover);
+    border-color: #555;
+}
+
+.day-btn.active {
+    border-color: var(--accent-yellow);
+    background-color: var(--accent-muted);
+    color: var(--accent-yellow);
+}
+
+.day-btn.sunday {
+    background-color: #0F0F0F;
+    color: #55555A;
+    border-style: dashed;
+}
+
+.day-btn.completed {
+    border-color: var(--accent-yellow);
+    background-color: var(--accent-yellow);
+    color: var(--bg-main);
+}
+
+.day-dot {
+    width: 5px;
+    height: 5px;
+    background-color: var(--accent-yellow);
+    border-radius: 50%;
+    display: inline-block;
+}
+
+/* Custom Scrollbar styling for grid panel */
+.calendar-grid::-webkit-scrollbar {
+    width: 6px;
+}
+.calendar-grid::-webkit-scrollbar-track {
+    background: var(--bg-main);
+}
+.calendar-grid::-webkit-scrollbar-thumb {
+    background: #333;
+    border-radius: 3px;
+}
+
+/* --- Footer --- */
+footer {
+    text-align: center;
+    padding: 2rem 0;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    border-top: 1px solid var(--border-color);
+    margin-top: auto;
+}
+
+/* Responsive Scaling */
+@media (max-width: 900px) {
+    .dashboard-layout {
+        grid-template-columns: 1fr;
+    }
+    body {
+        padding: 0 1rem;
+    }
+}

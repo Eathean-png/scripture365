@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scripture 365 | True Worship</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts for premium typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cabinet+Grotesk:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="logo-container">
+            <span class="ministry-tag">A PROGRAM BY TRUE WORSHIP</span>
+            <h1>SCRIPTURE <span class="highlight">365</span></h1>
+        </div>
+        <div class="header-status">
+            <span id="current-date-display">Loading Date...</span>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="dashboard-layout">
+        
+        <!-- Left Side: Interactive Progress & Tracker Card -->
+        <section class="tracker-card">
+            <div class="card-header">
+                <h2 id="day-title">Day 1</h2>
+                <div class="progress-container">
+                    <div class="progress-bar-bg">
+                        <div id="progress-fill" class="progress-bar-fill"></div>
+                    </div>
+                    <span id="progress-text">0% Done</span>
+                </div>
+            </div>
+
+            <!-- Reading Chapters Section (Hidden on Sundays) -->
+            <div id="reading-content" class="reading-content">
+                <p class="section-subtitle">Today's Assignments</p>
+                
+                <div class="chapter-group">
+                    <h3>Old Testament <span class="badge">3 Chapters</span></h3>
+                    <label class="todo-item">
+                        <input type="checkbox" class="chapter-check" data-index="0">
+                        <span class="custom-box"></span>
+                        <span class="chapter-name" id="ot-1">Genesis 1</span>
+                    </label>
+                    <label class="todo-item">
+                        <input type="checkbox" class="chapter-check" data-index="1">
+                        <span class="custom-box"></span>
+                        <span class="chapter-name" id="ot-2">Genesis 2</span>
+                    </label>
+                    <label class="todo-item">
+                        <input type="checkbox" class="chapter-check" data-index="2">
+                        <span class="custom-box"></span>
+                        <span class="chapter-name" id="ot-3">Genesis 3</span>
+                    </label>
+                </div>
+
+                <div class="chapter-group">
+                    <h3>New Testament <span class="badge">1 Chapter</span></h3>
+                    <label class="todo-item">
+                        <input type="checkbox" class="chapter-check" data-index="3">
+                        <span class="custom-box"></span>
+                        <span class="chapter-name" id="nt-1">Matthew 1</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Sunday Reflection Section (Visible only on Sundays) -->
+            <div id="sunday-content" class="sunday-content hidden">
+                <div class="sunday-icon">✨</div>
+                <h3>Day of Worship & Rest</h3>
+                <p>No scheduled readings today. Take this time to reflect on the past week's words, gather with the <strong>True Worship</strong> ministration community, and refresh your spirit for the week ahead.</p>
+                <blockquote class="reflection-quote">
+                    "Remember the Sabbath day, to keep it holy."
+                </blockquote>
+            </div>
+        </section>
+
+        <!-- Right Side: Plan Navigation Calendar -->
+        <aside class="calendar-panel">
+            <div class="panel-header">
+                <h3>Reading Journey</h3>
+                <p>Select a day to view or update progress</p>
+            </div>
+            <div class="calendar-grid" id="calendar-grid">
+                <!-- Days are generated dynamically via JavaScript -->
+            </div>
+        </aside>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 True Worship Ministration. All Rights Reserved. Designed for spiritual growth every day.</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
